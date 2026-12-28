@@ -1,6 +1,7 @@
 """Refresh release metadata in payloads.json without installing or running assets."""
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -48,8 +49,12 @@ def main():
     for project in PROJECTS:
         try:
             item, = [p for p in catalog["payloads"] if p.get("id") == project]
+            headers = {"User-Agent": "ps5-payloads-catalog"}
+            token = os.environ.get("GH_TOKEN")
+            if token:
+                headers["Authorization"] = f"Bearer {token}"
             req = Request(f"https://api.github.com/repos/geodox/{project}/releases?per_page=100",
-                          headers={"User-Agent": "ps5-payloads-catalog"})
+                          headers=headers)
             with urlopen(req, timeout=30) as response:
                 release = choose(json.load(response))
             fields = metadata(project, release, item)

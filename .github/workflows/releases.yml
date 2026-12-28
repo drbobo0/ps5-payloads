@@ -26,6 +26,8 @@ jobs:
         with:
           ref: main
       - name: Check both releases and publish verified changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           status=0
           python3 update.py || status=$?
