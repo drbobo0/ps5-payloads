@@ -11,11 +11,11 @@
       "source": "https://github.com/geodox/ps5-discord-ng",
       "details_url": "https://raw.githubusercontent.com/geodox/ps5-discord-ng/main/README.md",
       "icon_key": "ps5-discord-ng",
-      "version": "1.0.7",
-      "last_update": "2026-12-25",
+      "version": "26.12.26b-beta",
+      "last_update": "2026-12-27",
       "filename": "ps5-discord-ng.elf",
-      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/1.0.7/ps5-discord-ng.elf",
-      "checksum": "cb0f4397febb8ce62c679edc7ac8b0e7cf46d8fa81f8fe26655101dcc367fa02"
+      "url": "https://github.com/geodox/ps5-discord-ng/releases/download/26.12.26b-beta/ps5-discord-ng.elf",
+      "checksum": "5c56b9b9ffa5a5315c7340b522c5f9e67f9d50f970097cfeae888e24a0a3e163"
     },
     {
       "id": "ps5-broadcast-ng",

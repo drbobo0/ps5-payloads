@@ -12,8 +12,14 @@ PROJECTS = ("ps5-discord-ng", "ps5-broadcast-ng")
 LIMIT = 64 * 1024 * 1024
 
 
-def choose(releases):
+def choose(releases, *, beta=False):
     published = [r for r in releases if not r["draft"] and r.get("published_at")]
+    if beta:
+        candidates = [r for r in published if r["prerelease"] and
+                      re.search(r"(^|[._+-])beta([._+-]|[0-9]|$)", r["tag_name"], re.I)]
+        if not candidates:
+            raise ValueError("No published beta release; keeping current entry")
+        return max(candidates, key=lambda r: r["published_at"])
     stable = [r for r in published if not r["prerelease"]]
     return max(stable or published, key=lambda r: r["published_at"])
 
@@ -56,7 +62,7 @@ def main():
             req = Request(f"https://api.github.com/repos/geodox/{project}/releases?per_page=100",
                           headers=headers)
             with urlopen(req, timeout=30) as response:
-                release = choose(json.load(response))
+                release = choose(json.load(response), beta=project == "ps5-discord-ng")
             fields = metadata(project, release, item)
             print(project, fields["version"], fields["checksum"])
             if any(item.get(k) != v for k, v in fields.items()):
