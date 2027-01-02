@@ -26,11 +26,11 @@
       "source": "https://github.com/geodox/ps5-broadcast-ng",
       "details_url": "https://raw.githubusercontent.com/geodox/ps5-broadcast-ng/main/README.md",
       "icon_key": "ps5-broadcast-ng",
-      "version": "26.12.21a-beta",
-      "last_update": "2026-12-21",
+      "version": "27.01.02a-beta",
+      "last_update": "2027-01-02",
       "filename": "ps5-broadcast-ng.elf",
-      "url": "https://github.com/geodox/ps5-broadcast-ng/releases/download/26.12.21a-beta/ps5-broadcast-ng.elf",
-      "checksum": "1709ce895b81cb6cf9bfccc58a3f1eb2ee6a32160ac5ac26e80c8d7dd3833d43"
+      "url": "https://github.com/geodox/ps5-broadcast-ng/releases/download/27.01.02a-beta/ps5-broadcast-ng.elf",
+      "checksum": "48295335abf35097de665ef8f81b522cfdec6fb5c724ca0f2765d51e41e5c4cd"
     },
     {
       "id": "ghost-control-t4n-lite-haptics",
